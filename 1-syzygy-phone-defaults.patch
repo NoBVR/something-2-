@@ -1,0 +1,18 @@
+--- a/src/engine.cpp
++++ b/src/engine.cpp
+@@ -126,11 +126,13 @@
+           return std::nullopt;
+       }));
+ 
+-    options.add("SyzygyProbeDepth", Option(1, 1, 100));
++    // Defaults for a 3-4-5 piece set on slow storage. The limit must not exceed the
++    // largest installed table, otherwise rank_root_moves() forces the probe depth to 0.
++    options.add("SyzygyProbeDepth", Option(4, 1, 100));
+ 
+     options.add("Syzygy50MoveRule", Option(true));
+ 
+-    options.add("SyzygyProbeLimit", Option(7, 0, 7));
++    options.add("SyzygyProbeLimit", Option(5, 0, 7));
+ 
+     options.add(  //
+       "EvalFile", Option(EvalFileDefaultName, [this](const Option& o) {

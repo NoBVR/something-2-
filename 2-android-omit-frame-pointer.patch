@@ -1,0 +1,13 @@
+--- a/src/Makefile
++++ b/src/Makefile
+@@ -991,6 +991,10 @@
+ ifeq ($(OS), Android)
+ 	CXXFLAGS += -fPIE
+ 	LDFLAGS += -fPIE -pie
++	# Clang keeps the frame pointer here by default. Free up x29 in release builds.
++	ifeq ($(arch)-$(debug),armv8-no)
++		CXXFLAGS += -fomit-frame-pointer
++	endif
+ endif
+ 
+ ### 3.11 Inline settings
